@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ask Invisible Hands</title>
+  <meta name="description" content="Put your care in writing: a simple agreement on pay, hours and a weekly day off with the person who works in your home.">
+  <meta name="theme-color" content="#E6DFD3">
+  <link rel="icon" href="assets/favicon-48.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Invisible Hands">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Landing (first visit) -->
+  <section id="landing" class="landing" hidden>
+    <div class="landing-inner">
+      <img src="assets/hands.png" alt="" class="landing-hands" onerror="this.src='assets/icon.svg'">
+      <p class="eyebrow" data-i18n="campaignName"></p>
+      <h1 class="landing-title" data-i18n="tagline"></h1>
+      <p class="landing-intro" data-i18n="landingIntro"></p>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+      </div>
+      <button type="button" id="startBtn" class="btn btn-primary btn-lg" data-i18n="start"></button>
+      <div class="privacy-card">
+        <strong data-i18n="privacyTitle"></strong>
+        <p data-i18n="privacyBody"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- App shell -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <button type="button" class="icon-btn menu-toggle" id="menuBtn" aria-label="Menu" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="brand">
+        <img src="assets/hands.png" alt="" class="brand-hands" onerror="this.src='assets/icon.svg'">
+        <div>
+          <div class="brand-name" data-i18n="appName"></div>
+          <div class="brand-sub" data-i18n="campaignName"></div>
+        </div>
+      </div>
+      <div class="lang-switch small" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="kn">ಕ</button>
+      </div>
+    </header>
+
+    <nav id="sidebar" class="sidebar" aria-label="Main">
+      <div class="sidebar-head">
+        <span class="eyebrow" data-i18n="menu"></span>
+        <button type="button" class="icon-btn sidebar-close" id="menuClose" aria-label="Close">✕</button>
+      </div>
+      <ul class="nav-list">
+        <li><button type="button" class="nav-item" data-view="home"><span class="nav-ico">🏠</span><span data-i18n="homeNav"></span></button></li>
+        <li><button type="button" class="nav-item" data-view="chat"><span class="nav-ico">💬</span><span data-i18n="nav.chat"></span></button></li>
+        <li><button type="button" class="nav-item" data-view="campaign"><span class="nav-ico">🎬</span><span data-i18n="nav.campaign"></span></button></li>
+        <li><button type="button" class="nav-item" data-view="learn"><span class="nav-ico">📘</span><span data-i18n="nav.learn"></span></button></li>
+        <li><button type="button" class="nav-item" data-view="eshram"><span class="nav-ico">🪪</span><span data-i18n="nav.eshram"></span></button></li>
+        <li><button type="button" class="nav-item" data-view="agreement"><span class="nav-ico">📝</span><span data-i18n="nav.agreement"></span></button></li>
+        <li><button type="button" class="nav-item" data-view="share"><span class="nav-ico">📣</span><span data-i18n="nav.share"></span></button></li>
+        <li><button type="button" class="nav-item" data-view="help"><span class="nav-ico">🤝</span><span data-i18n="nav.help"></span></button></li>
+        <li><button type="button" class="nav-item" data-view="about"><span class="nav-ico">ℹ️</span><span data-i18n="nav.about"></span></button></li>
+      </ul>
+      <p class="sidebar-foot" data-i18n="tagline"></p>
+    </nav>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main class="main">
+      <!-- CHAT -->
+      <section class="view view-chat" data-view="chat">
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <textarea id="input" rows="1" maxlength="1500" data-i18n-placeholder="placeholder"></textarea>
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="currentColor"/></svg>
+          </button>
+        </form>
+        <p class="fineprint" data-i18n="disclaimer"></p>
+      </section>
+
+      <!-- CAMPAIGN -->
+      <section class="view page" data-view="campaign" hidden>
+        <h2 class="page-title" data-i18n="campaignTitle"></h2>
+        <p class="lead" data-i18n="campaignLead"></p>
+        <div class="video-box"><span>▶</span><small data-i18n="videoSoon"></small></div>
+        <h3 data-i18n="storyTitle"></h3>
+        <div class="story">
+          <div class="story-card"><p data-i18n="storyA"></p></div>
+          <div class="story-card story-dark"><p data-i18n="storyB"></p></div>
+        </div>
+        <p class="moral" data-i18n="storyMoral"></p>
+        <h3 data-i18n="ladderTitle"></h3>
+        <ol class="ladder" id="ladder"></ol>
+      </section>
+
+      <!-- LEARN -->
+      <section class="view page" data-view="learn" hidden>
+        <h2 class="page-title" data-i18n="learnTitle"></h2>
+        <div class="cards" id="learnCards"></div>
+        <h3 data-i18n="factsTitle"></h3>
+        <div class="facts" id="facts"></div>
+        <h3 data-i18n="talkTitle"></h3>
+        <ul class="ticks" id="talkTips"></ul>
+        <div class="note">
+          <strong data-i18n="lawTitle"></strong>
+          <p data-i18n="lawBody"></p>
+        </div>
+      </section>
+
+      <!-- E-SHRAM -->
+      <section class="view page" data-view="eshram" hidden>
+        <h2 class="page-title" data-i18n="eshramTitle"></h2>
+        <p class="lead" data-i18n="eshramLead"></p>
+        <div class="note note-warm"><strong data-i18n="consentNote"></strong></div>
+        <h3 data-i18n="eshramNeedTitle"></h3>
+        <ul class="ticks" id="eshramNeeds"></ul>
+        <h3 data-i18n="eshramStepsTitle"></h3>
+        <ol class="steps" id="eshramSteps"></ol>
+        <p data-i18n="eshramCsc"></p>
+        <p><strong data-i18n="eshramHelpline"></strong></p>
+        <a class="btn btn-primary" href="https://eshram.gov.in" target="_blank" rel="noopener" data-i18n="eshramOpen"></a>
+      </section>
+
+      <!-- AGREEMENT FORM -->
+      <section class="view page" data-view="agreement" hidden>
+        <h2 class="page-title" data-i18n="agreementTitle"></h2>
+        <p class="lead" data-i18n="agreementLead"></p>
+        <form id="agreementForm" class="form" novalidate>
+          <fieldset>
+            <legend data-i18n="f.parties"></legend>
+            <label><span data-i18n="f.workerName"></span><input name="workerName" type="text" maxlength="80"></label>
+            <label><span data-i18n="f.employerName"></span><input name="employerName" type="text" maxlength="80"></label>
+            <label><span data-i18n="f.workerPhone"></span><input name="workerPhone" type="tel" maxlength="20" inputmode="tel" placeholder="98765 43210"></label>
+            <label><span data-i18n="f.address"></span><input name="address" type="text" maxlength="160"></label>
+            <label><span data-i18n="f.startDate"></span><input name="startDate" type="date"></label>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="f.work"></legend>
+            <div class="field-label" data-i18n="f.duties"></div>
+            <div class="checks" id="dutyChecks"></div>
+            <label><span data-i18n="f.other"></span><input name="dutiesOther" type="text" maxlength="160"></label>
+            <label><span data-i18n="f.workDays"></span><input name="workDays" type="text" maxlength="80" placeholder="Monday – Saturday"></label>
+            <div class="row">
+              <label><span data-i18n="f.startTime"></span><input name="startTime" type="time"></label>
+              <label><span data-i18n="f.endTime"></span><input name="endTime" type="time"></label>
+            </div>
+            <label><span data-i18n="f.dayOff"></span><select name="dayOff" data-options="days"></select></label>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="f.payBlock"></legend>
+            <div class="row">
+              <label><span data-i18n="f.pay"></span><input name="pay" type="number" min="0" step="100" inputmode="numeric"></label>
+              <label><span data-i18n="f.payDay"></span><input name="payDay" type="number" min="1" max="31" inputmode="numeric"></label>
+            </div>
+            <label><span data-i18n="f.payMethod"></span><select name="payMethod" data-options="payMethods"></select></label>
+            <label><span data-i18n="f.overtimeRate"></span><input name="overtimeRate" type="number" min="0" step="10" inputmode="numeric"></label>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="f.leaveBlock"></legend>
+            <div class="row">
+              <label><span data-i18n="f.paidLeave"></span><input name="paidLeave" type="number" min="0" max="60" inputmode="numeric"></label>
+              <label><span data-i18n="f.sickLeave"></span><input name="sickLeave" type="number" min="0" max="60" inputmode="numeric"></label>
+            </div>
+            <div class="row">
+              <label><span data-i18n="f.raiseMonth"></span><select name="raiseMonth" data-options="months"></select></label>
+              <label><span data-i18n="f.notice"></span><input name="notice" type="number" min="0" max="90" inputmode="numeric"></label>
+            </div>
+            <label><span data-i18n="f.otherTerms"></span><textarea name="otherTerms" rows="3" maxlength="600"></textarea></label>
+            <label class="check-line"><input name="eshramDiscussed" type="checkbox"><span data-i18n="f.eshramDiscussed"></span></label>
+          </fieldset>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="previewBtn" data-i18n="preview"></button>
+            <button type="button" class="btn btn-ghost" id="clearBtn" data-i18n="clear"></button>
+            <span class="saved" id="savedNote" data-i18n="saved" hidden></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- AGREEMENT PREVIEW -->
+      <section class="view page" data-view="preview" hidden>
+        <div class="preview-actions no-print">
+          <button type="button" class="btn btn-ghost" id="backBtn" data-i18n="backToForm"></button>
+          <button type="button" class="btn btn-primary" id="printBtn" data-i18n="printBtn"></button>
+        </div>
+        <p class="fineprint no-print" data-i18n="printNote"></p>
+        <div class="worker-tools no-print">
+          <h3 data-i18n="workerTools"></h3>
+          <p data-i18n="workerToolsLead"></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="readKnBtn">🔊 <span data-i18n="readKn"></span></button>
+            <button type="button" class="btn btn-ghost" id="readEnBtn">🔊 <span data-i18n="readEn"></span></button>
+            <button type="button" class="btn btn-ghost" id="stopBtn" hidden>⏹ <span data-i18n="stopReading"></span></button>
+            <a class="btn btn-wa" id="sendWaBtn" target="_blank" rel="noopener">📲 <span data-i18n="sendWa"></span></a>
+          </div>
+          <p class="fineprint left" id="voiceNote" data-i18n="noVoice" hidden></p>
+        </div>
+        <div id="printDoc" class="print-doc"></div>
+      </section>
+
+      <!-- SHARE -->
+      <section class="view page" data-view="share" hidden>
+        <h2 class="page-title" data-i18n="shareTitle"></h2>
+        <p class="lead" data-i18n="shareLead"></p>
+        <blockquote class="share-msg" id="shareMsg"></blockquote>
+        <div class="form-actions">
+          <a class="btn btn-primary" id="waBtn" target="_blank" rel="noopener" data-i18n="shareWhatsapp"></a>
+          <button type="button" class="btn btn-ghost" id="copyBtn" data-i18n="copyLink"></button>
+        </div>
+      </section>
+
+      <!-- HELP -->
+      <section class="view page" data-view="help" hidden>
+        <h2 class="page-title" data-i18n="helpTitle"></h2>
+        <p class="lead" data-i18n="helpLead"></p>
+        <div class="cards" id="helpItems"></div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="view page" data-view="about" hidden>
+        <h2 class="page-title" data-i18n="aboutTitle"></h2>
+        <p data-i18n="aboutBody"></p>
+        <p data-i18n="aboutPrivacy"></p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Anonymous, cookie-free usage counts (GoatCounter). No personal data is sent. -->
+  <script data-goatcounter="https://askinvisiblehands.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
