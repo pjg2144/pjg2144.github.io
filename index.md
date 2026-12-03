@@ -1,7 +1,8 @@
 # Pablo's Portfolio
 
-Welcome! Work in progress.
+Welcome to my Computing in Context portfolio at Columbia University.
 
 ## Projects
 
-This site will showcase projects and work from Computing in Context.    
+- [Project 1 — Exploring Global GDP per Capita](project_1.ipynb)
+- [Project 2 — El Niño and International Coffee Prices](project_2.ipynb)
