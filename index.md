@@ -1,3 +1,7 @@
+---
+site:
+  hide_footer_links: true
+---
 # Pablo's Portfolio
 
 Welcome to my Computing in Context portfolio at Columbia University.
